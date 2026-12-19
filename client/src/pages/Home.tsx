@@ -1,0 +1,69 @@
+import { useState } from "react";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, CircuitBoard,
+  Clock3, Cpu, HardDrive, Laptop, Menu, MonitorCog, ShieldCheck, Wrench, X,
+} from "lucide-react";
+
+const services = [
+  { icon: Wrench, number: "01", title: "Manutenção de computadores", text: "Diagnóstico e reparo para devolver estabilidade e desempenho ao seu equipamento." },
+  { icon: HardDrive, number: "02", title: "Formatação e configuração", text: "Sistema organizado, programas essenciais e computador pronto para a rotina." },
+  { icon: Cpu, number: "03", title: "Upgrade e montagem", text: "Orientação para atualizar ou montar uma máquina que faça sentido para você." },
+  { icon: Laptop, number: "04", title: "Suporte para o dia a dia", text: "Ajuda com ajustes, periféricos e aquelas dúvidas que não podem esperar." },
+];
+
+const reasons = ["Atendimento direto e sem complicação", "Orientação clara antes de cada serviço", "Soluções pensadas para a sua necessidade"];
+
+function Brand() {
+  return <a className="brand" href="#inicio" aria-label="MG Tech Informática, início"><span className="brand-mark"><img src="/image-1.webp" alt="" /></span><span className="brand-name">MG<span>TECH</span><small>INFORMÁTICA</small></span></a>;
+}
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main>
+      <div className="topline"><div className="site-wrap topline-inner"><span><i className="status-dot" /> Tecnologia que trabalha a seu favor</span><span className="topline-right"><CircuitBoard size={14} /> Soluções em informática</span></div></div>
+      <header className="site-header">
+        <div className="site-wrap nav-inner"><Brand />
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+          <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegação principal">
+            <a href="#inicio" onClick={closeMenu}>Início</a><a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#sobre" onClick={closeMenu}>A MG Tech</a><a className="nav-cta" href="#contato" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
+          </nav>
+        </div>
+      </header>
+
+      <section className="hero" id="inicio">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="site-wrap hero-inner">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="eyebrow-line" /> TECNOLOGIA SEM COMPLICAÇÃO</div>
+            <h1>Seu computador,<br />no <span>ritmo certo.</span></h1>
+            <p className="hero-description">Suporte e soluções em informática com conversa clara e atenção ao que você realmente precisa.</p>
+            <div className="hero-actions"><a className="button button-primary" href="#contato">Conte com a MG Tech <ArrowRight size={17} /></a><a className="text-link" href="#servicos">Conheça os serviços <ArrowDown size={15} /></a></div>
+            <div className="hero-note"><span className="note-mark"><ShieldCheck size={17} /></span><span>Orientação transparente<br /><small>Você entende cada etapa.</small></span></div>
+          </div>
+          <div className="hero-visual"><img src="/image-2.webp" alt="Ilustração de componentes e ferramentas de informática" />
+            <div className="visual-label"><span className="visual-label-icon"><MonitorCog size={19} /></span><span>SUPORTE TÉCNICO<small>feito para sua rotina</small></span><span className="visual-label-arrow"><ArrowUpRight size={17} /></span></div>
+            <div className="visual-coordinate">MG—01 / TECH</div>
+          </div>
+        </div>
+        <div className="hero-bottom site-wrap"><span>CONHECIMENTO TÉCNICO. ATENDIMENTO HUMANO.</span><a href="#servicos" aria-label="Rolar para serviços"><ChevronDown size={18} /></a><span>01 / 03</span></div>
+      </section>
+
+      <section className="services section-pad" id="servicos">
+        <div className="site-wrap"><div className="section-heading"><div><div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> O QUE A GENTE FAZ</div><h2>Seu equipamento em<br /><span>boas mãos.</span></h2></div><p>Da manutenção aos upgrades, a MG Tech ajuda você a tirar o melhor da tecnologia — sem complicar o que pode ser simples.</p></div>
+          <div className="service-grid">{services.map(({ icon: Icon, number, title, text }) => <article className="service-card" key={number}><div className="service-card-top"><span className="service-icon"><Icon size={21} strokeWidth={1.7} /></span><span className="service-number">{number} / 04</span></div><h3>{title}</h3><p>{text}</p><a href="#contato" aria-label={`Consultar sobre ${title}`} className="card-arrow"><ArrowUpRight size={17} /></a></article>)}</div>
+          <div className="services-foot"><span><span className="tiny-square" /> Precisa de algo diferente?</span><a href="#contato">Converse com a gente <ArrowRight size={15} /></a></div>
+        </div>
+      </section>
+
+      <section className="about section-pad" id="sobre"><div className="site-wrap about-inner"><div className="about-visual"><div className="about-visual-ring ring-one" /><div className="about-visual-ring ring-two" /><div className="about-center"><img src="image-1.webp" alt="Logo da MG Tech" /><i>TECH / INFORMÁTICA</i></div><div className="about-chip chip-top"><Cpu size={15} /> PERFORMANCE</div><div className="about-chip chip-bottom"><span className="status-dot" /> SISTEMA ATIVO</div><span className="about-index">[ 02 — MG ]</span></div>
+          <div className="about-copy"><div className="eyebrow"><span className="eyebrow-line" /> SOBRE A MG TECH</div><h2>Tecnologia boa<br />é tecnologia que <span>ajuda.</span></h2><p>Acreditamos que cuidar da tecnologia não precisa ser complicado. A MG Tech está aqui para ouvir, explicar e encontrar o caminho certo para o seu computador.</p><p>Atendimento próximo, soluções práticas e informação clara — do primeiro contato até tudo funcionar como deveria.</p><div className="reason-list">{reasons.map(item => <div className="reason" key={item}><span><Check size={13} /></span>{item}</div>)}</div><a className="about-link" href="#contato">Vamos conversar <ArrowRight size={16} /></a></div></div></section>
+
+      <section className="contact section-pad" id="contato"><div className="site-wrap contact-panel"><div className="contact-grid" /><div className="contact-copy"><div className="eyebrow"><span className="eyebrow-line" /> PRÓXIMO PASSO</div><h2>Vamos colocar<br />tudo em <span>ordem?</span></h2><p>Conte o que está acontecendo com seu equipamento. A gente ajuda a encontrar o melhor caminho.</p></div><div className="contact-action"><div className="contact-clock"><Clock3 size={18} /><span>Atendimento próximo<br /><small>Fale diretamente com a MG Tech</small></span></div><a className="button button-primary" href="https://wa.me/5513991674270" target="_blank" rel="noreferrer">Chamar no WhatsApp <ArrowUpRight size={17} /></a><a className="contact-phone" href="tel:+5513991674270">(13) 99167-4270</a></div></div></section>
+
+      <footer className="site-footer"><div className="site-wrap footer-main"><Brand /><span className="footer-tagline"><span>© {new Date().getFullYear()} JANE FERNANDA MARTINS</span></span><a href="#inicio" className="back-top">VOLTAR AO TOPO <ArrowUpRight size={14} /></a></div><div className="site-wrap footer-bottom"></div></footer>
+    </main>
+  );
+}
