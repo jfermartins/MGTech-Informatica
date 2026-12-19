@@ -22,7 +22,7 @@ export default function Home() {
         <div className="site-wrap nav-inner"><Brand />
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegação principal">
-            <a href="#inicio" onClick={closeMenu}>Início</a><a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#sobre" onClick={closeMenu}>A MG Tech</a><a className="nav-cta" href="#contato" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
+            <a href="#inicio" onClick={closeMenu}>Início</a><a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#sobre" onClick={closeMenu}>A MG Tech</a><a href="#meu-girassol" onClick={closeMenu}>Meu Girassol</a><a className="nav-cta" href="#contato" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
           </nav>
         </div>
       </header>
@@ -52,8 +52,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="girassol-section" id="meu-girassol">
+        <div className="site-wrap girassol-panel">
+          <div className="girassol-art" aria-hidden="true">
+            <div className="girassol-orbit orbit-a" />
+            <div className="girassol-orbit orbit-b" />
+            <div className="girassol-icon"><img src="/meu-girassol.png" alt="Logo do aplicativo Meu Girassol" /></div>
+            <span className="girassol-art-caption">TECNOLOGIA COM PROPÓSITO</span>
+          </div>
+          <div className="girassol-copy">
+            <div className="eyebrow"><span className="eyebrow-line" /> UM PROJETO MG TECH</div>
+            <h2>Meu <span>Girassol</span></h2>
+            <p className="girassol-lead">A MG Tech não cuida só de máquinas. A gente também pensa nas pessoas.</p>
+            <p>O Meu Girassol é um aplicativo criado com propósito social: usar a tecnologia para apoiar pessoas e famílias com mais cuidado e humanidade. Foi apresentado ao CAPS e ao CRAS, onde despertou interesse, e já recebeu uma reação muito carinhosa de uma família na Bahia.</p>
+            <div className="girassol-status"><span className="status-dot" /> INICIATIVA DE IMPACTO SOCIAL</div>
+            <a className="girassol-cta" href="#contato">Quer conhecer o projeto? <ArrowRight size={16} /></a>
+          </div>
+        </div>
+      </section>
+
       <section className="about section-pad" id="sobre"><div className="site-wrap about-inner"><div className="about-visual"><div className="about-visual-ring ring-one" /><div className="about-visual-ring ring-two" /><div className="about-center"><img src="/image-1.webp" alt="Logo da MG Tech" /><i>TECH / INFORMÁTICA</i></div><div className="about-chip chip-top"><Cpu size={15} /> PERFORMANCE</div><div className="about-chip chip-bottom"><span className="status-dot" /> SISTEMA ATIVO</div><span className="about-index">[ 02 — MG ]</span></div>
-        <div className="about-copy"><div className="eyebrow"><span className="eyebrow-line" /> SOBRE A MG TECH</div><h2>Tecnologia boa<br />é tecnologia que <span>ajuda.</span></h2><p>Acreditamos que cuidar da tecnologia não precisa ser complicado. A MG Tech está aqui para ouvir, explicar e encontrar o caminho certo para o seu computador.</p><p>Atendimento próximo, soluções práticas e informação clara — do primeiro contato até tudo funcionar como deveria.</p><div className="reason-list">{reasons.map(item => <div className="reason" key={item}><span><Check size={13} /></span>{item}</div>)}</div><a className="about-link" href="#contato">Vamos conversar <ArrowRight size={16} /></a></div></div></section>
+          <div className="about-copy"><div className="eyebrow"><span className="eyebrow-line" /> SOBRE A MG TECH</div><h2>Tecnologia boa<br />é tecnologia que <span>ajuda.</span></h2><p>Acreditamos que cuidar da tecnologia não precisa ser complicado. A MG Tech está aqui para ouvir, explicar e encontrar o caminho certo para o seu computador.</p><p>Atendimento próximo, soluções práticas e informação clara — do primeiro contato até tudo funcionar como deveria.</p><div className="reason-list">{reasons.map(item => <div className="reason" key={item}><span><Check size={13} /></span>{item}</div>)}</div><a className="about-link" href="#contato">Vamos conversar <ArrowRight size={16} /></a></div></div></section>
 
       <section className="contact section-pad" id="contato"><div className="site-wrap contact-panel"><div className="contact-grid" /><div className="contact-copy"><div className="eyebrow"><span className="eyebrow-line" /> PRÓXIMO PASSO</div><h2>Vamos colocar<br />tudo em <span>ordem?</span></h2><p>Conte o que está acontecendo com seu equipamento. A gente ajuda a encontrar o melhor caminho.</p></div><div className="contact-action"><div className="contact-clock"><Clock3 size={18} /><span>Atendimento próximo<br /><small>Fale diretamente com a MG Tech</small></span></div><a className="button button-primary" href="https://wa.me/5513991674270" target="_blank" rel="noreferrer">Chamar no WhatsApp <ArrowUpRight size={17} /></a><a className="contact-phone" href="tel:+5513991674270">(13) 99167-4270</a></div></div>
         <div className="site-wrap map-panel">
@@ -65,7 +84,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="site-footer"><div className="site-wrap footer-main"><Brand /><span className="footer-tagline"><span>© {new Date().getFullYear()} JANE FERNANDA MARTINS</span></span><a href="#inicio" className="back-top">VOLTAR AO TOPO <ArrowUpRight size={14} /></a></div><div className="site-wrap footer-bottom"></div></footer>
+      <footer className="site-footer"><div className="site-wrap footer-main"><Brand /><span className="footer-tagline">Tecnologia que trabalha a seu favor.</span><a href="#inicio" className="back-top">VOLTAR AO TOPO <ArrowUpRight size={14} /></a></div><div className="site-wrap footer-bottom"><span>© {new Date().getFullYear()} MG Tech Informática</span><span>SUPORTE TÉCNICO · SOLUÇÕES EM INFORMÁTICA</span><span>FEITO PARA FUNCIONAR.</span></div></footer>
     </main>
   );
 }
