@@ -1,5 +1,6 @@
 import { useState } from "react";
 import services from "@/data/services";
+import { mission, values, vision } from "@/data/brand-purpose";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, CircuitBoard,
   Clock3, MapPin, Menu, MonitorCog, ShieldCheck, X,
@@ -21,7 +22,7 @@ export default function Home() {
         <div className="site-wrap nav-inner"><Brand />
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegação principal">
-            <a href="#inicio" onClick={closeMenu}>Início</a><a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#sobre" onClick={closeMenu}>A MG Tech</a><a href="#meu-girassol" onClick={closeMenu}>Meu Girassol</a><a className="nav-cta" href="#contato" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
+            <a href="#inicio" onClick={closeMenu}>Início</a><a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#sobre" onClick={closeMenu}>A MG Tech</a><a href="#meu-girassol" onClick={closeMenu}>Meu Girassol</a><a href="#missao-valores" onClick={closeMenu}>Missão e valores</a><a className="nav-cta" href="#contato" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
           </nav>
         </div>
       </header>
@@ -99,6 +100,36 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="purpose-section section-pad" id="missao-valores">
+        <div className="site-wrap">
+          <div className="purpose-heading">
+            <div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> NOSSO PROPÓSITO</div>
+            <h2>O que nos guia</h2>
+            <p>Princípios claros para cuidar da tecnologia e das relações com quem confia na MG Tech.</p>
+          </div>
+          <div className="purpose-direction-grid">
+            <article className="purpose-direction mission-card">
+              <span className="purpose-label">MISSÃO</span>
+              <p>{mission}</p>
+            </article>
+            <article className="purpose-direction vision-card">
+              <span className="purpose-label">VISÃO</span>
+              <p>{vision}</p>
+            </article>
+          </div>
+          <div className="values-heading"><span className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> NOSSOS VALORES</span></div>
+          <div className="values-grid">
+            {values.map(({ icon: Icon, title, description }, index) => (
+              <article className="value-card" key={title}>
+                <div className="value-card-top"><span className="value-icon"><Icon size={19} strokeWidth={1.8} /></span><span className="value-number">{String(index + 1).padStart(2, "0")}</span></div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="contact section-pad" id="contato"><div className="site-wrap contact-panel"><div className="contact-grid" /><div className="contact-copy"><div className="eyebrow"><span className="eyebrow-line" /> PRÓXIMO PASSO</div><h2>Vamos colocar<br />tudo em <span>ordem?</span></h2><p>Conte o que está acontecendo com seu equipamento. A gente ajuda a encontrar o melhor caminho.</p></div><div className="contact-action"><div className="contact-clock"><Clock3 size={18} /><span>Atendimento próximo<br /><small>Fale diretamente com a MG Tech</small></span></div><a className="button button-primary" href="https://wa.me/5513991674270" target="_blank" rel="noreferrer">Chamar no WhatsApp <ArrowUpRight size={17} /></a><a className="contact-phone" href="tel:+5513991674270">(13) 99167-4270</a></div></div>
         <div className="site-wrap map-panel">
           <div className="map-heading">
@@ -109,7 +140,7 @@ export default function Home() {
         </div>
       </section>
 
-         <footer className="site-footer"><div className="site-wrap footer-main"><Brand /><span className="footer-tagline"><span>© {new Date().getFullYear()} JANE FERNANDA MARTINS</span></span><a href="#inicio" className="back-top">VOLTAR AO TOPO <ArrowUpRight size={14} /></a></div><div className="site-wrap footer-bottom"></div></footer>
+      <footer className="site-footer"><div className="site-wrap footer-main"><Brand /><span className="footer-tagline"><span>© {new Date().getFullYear()} JANE FERNANDA MARTINS</span></span><a href="#inicio" className="back-top">VOLTAR AO TOPO <ArrowUpRight size={14} /></a></div><div className="site-wrap footer-bottom"></div></footer>
     </main>
   );
 }
