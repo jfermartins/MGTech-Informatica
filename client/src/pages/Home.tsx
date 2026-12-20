@@ -1,6 +1,7 @@
 import { useState } from "react";
 import services from "@/data/services";
 import { mission, values, vision } from "@/data/brand-purpose";
+import { teamMembers } from "@/data/team";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, CircuitBoard,
   Clock3, MapPin, Menu, MonitorCog, ShieldCheck, X,
@@ -22,7 +23,7 @@ export default function Home() {
         <div className="site-wrap nav-inner"><Brand />
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegação principal">
-            <a href="#inicio" onClick={closeMenu}>Início</a><a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#sobre" onClick={closeMenu}>A MG Tech</a><a href="#meu-girassol" onClick={closeMenu}>Meu Girassol</a><a href="#missao-valores" onClick={closeMenu}>Missão e valores</a><a className="nav-cta" href="#contato" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
+            <a href="#inicio" onClick={closeMenu}>Início</a><a href="#servicos" onClick={closeMenu}>Serviços</a><a href="#sobre" onClick={closeMenu}>A MG Tech</a><a href="#quem-faz" onClick={closeMenu}>Quem faz</a><a href="#meu-girassol" onClick={closeMenu}>Meu Girassol</a><a href="#missao-valores" onClick={closeMenu}>Missão e valores</a><a className="nav-cta" href="#contato" onClick={closeMenu}>Fale com a gente <ArrowUpRight size={16} /></a>
           </nav>
         </div>
       </header>
@@ -64,8 +65,10 @@ export default function Home() {
             <div className="eyebrow"><span className="eyebrow-line" /> UM PROJETO MG TECH</div>
             <h2>Meu <span>Girassol</span></h2>
             <p className="girassol-lead">A MG Tech não cuida só de máquinas. A gente também pensa nas pessoas.</p>
-            <p>O Meu Girassol é um aplicativo criado com propósito social: usar a tecnologia para apoiar pessoas e famílias com mais cuidado e humanidade. Foi apresentado ao CAPS e ao CRAS, onde despertou interesse, e já recebeu uma reação muito carinhosa de uma família na Bahia.</p>
-            <div className="girassol-status"><span className="status-dot" /> INICIATIVA DE IMPACTO SOCIAL</div>
+            <p>Gratuito e criado pensando em pessoas com deficiência oculta e pessoas autistas, o Meu Girassol busca apoiar a própria pessoa e sua família, especialmente durante momentos de crise.</p>
+            <p>O aplicativo reúne informações de apoio e recursos de identificação sob controle da própria pessoa, ajudando a comunicar suas necessidades e a orientar quem está por perto sobre como oferecer suporte. Foi apresentado ao CAPS e ao CRAS, onde despertou interesse, e recebeu uma reação carinhosa de uma família na Bahia.</p>
+            <p className="girassol-note">É um recurso complementar de apoio e não substitui atendimento profissional ou serviços de emergência.</p>
+            <div className="girassol-status"><span className="status-dot" /> GRATUITO · APOIO A PESSOAS E FAMÍLIAS</div>
             <a className="girassol-cta" href="#contato">Quer conhecer o projeto? <ArrowRight size={16} /></a>
           </div>
         </div>
@@ -97,6 +100,33 @@ export default function Home() {
             </article>
           </div>
           <p className="about-promise">Juntamos experiência prática de assistência técnica com engenharia de software para oferecer um atendimento completo, honesto e sem empurrar serviço desnecessário.</p>
+        </div>
+      </section>
+
+      <section className="people-section section-pad" id="quem-faz">
+        <div className="site-wrap">
+          <div className="people-heading">
+            <div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> AS PESSOAS POR TRÁS DA MG TECH</div>
+            <h2>Por trás da tecnologia,<br /><span>tem gente.</span></h2>
+            <p>Conheça quem está por trás dos projetos, das ideias e do cuidado em cada solução.</p>
+          </div>
+          <div className="people-grid">
+            {teamMembers.map(({ initials, name, eyebrow, description, href, linkLabel, status }) => (
+              <article className={`people-card${status ? " people-card-pending" : ""}`} key={name}>
+                <div className="people-card-top">
+                  <span className="people-avatar" aria-hidden="true">{initials}</span>
+                  <span className="people-eyebrow">{eyebrow}</span>
+                </div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                {href && linkLabel ? (
+                  <a className="people-link" href={href} target="_blank" rel="noopener noreferrer">{linkLabel} <ArrowUpRight size={16} /></a>
+                ) : (
+                  <span className="people-status">{status}</span>
+                )}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
